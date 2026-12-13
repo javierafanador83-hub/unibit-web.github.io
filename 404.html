@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirigiendo… · UniBit</title>
+<meta name="robots" content="noindex">
+<script>
+(function(){
+  var p=(location.pathname||"").toLowerCase().replace(/\/+$/,"");
+  var last=p.split("/").pop().replace(/\.html$/,"");
+  var map={
+    "privacidad":"#privacidad",
+    "privacy":"#privacidad",
+    "privacy-policy":"#privacidad",
+    "politica-de-privacidad":"#privacidad",
+    "terminos":"#terminos",
+    "terms":"#terminos",
+    "terms-and-conditions":"#terminos",
+    "eliminar-cuenta":"#eliminar-cuenta",
+    "delete-account":"#eliminar-cuenta",
+    "excluir-conta":"#eliminar-cuenta",
+    "funciones":"#funciones"
+  };
+  var target=map[last]||"#inicio";
+  var parts=p.split("/").filter(Boolean);
+  var root=(parts.length<=1)?"/":("/"+parts.slice(0,-1).join("/")+"/");
+  location.replace(root+target);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>
+</head>
+<body style="background:#07111f;color:#eaf2ff;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0">
+<p>Redirigiendo a <a href="/" style="color:#4aa3ff">UniBit</a>…</p>
+</body>
+</html>
